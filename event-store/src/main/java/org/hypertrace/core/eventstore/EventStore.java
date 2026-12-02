@@ -4,7 +4,7 @@ import com.typesafe.config.Config;
 import java.util.List;
 
 /** */
-public interface EventStore {
+public interface EventStore extends AutoCloseable {
   /**
    * Initialize the event store
    *
@@ -57,4 +57,11 @@ public interface EventStore {
    */
   <K extends Object, V extends Object> EventProducer<K, V> createProducer(
       String topicName, EventProducerConfig config);
+
+  /**
+   * Releases what {@link #init} opened, such as connections to the store. Producers and consumers
+   * created by this store are not closed; close each of them. The default does nothing.
+   */
+  @Override
+  default void close() {}
 }

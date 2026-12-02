@@ -132,4 +132,13 @@ public class KafkaEventStore implements EventStore {
     producer.init(producerConfig);
     return producer;
   }
+
+  /** Closes the admin client opened by {@link #init}, with its connections and thread. */
+  @Override
+  public void close() {
+    if (adminClient != null) {
+      adminClient.close();
+      adminClient = null;
+    }
+  }
 }
